@@ -1,0 +1,23 @@
+import qrcode
+from PIL import Image
+
+# קישורים ליצירת ברקודים
+urls = [
+    "https://www.instagram.com/liloubooks____/?igsh=MXZnbzdtNDVxZTVqcw%3D%3D&utm_source=qr#",
+    "https://chat.whatsapp.com/JOqFT8cIA25LpzgHJv8bCZ?mode=wwc"
+]
+
+# יצירת ברקודים ושמירתם כקבצים
+qr_codes = []
+for i, url in enumerate(urls):
+    qr = qrcode.make(url)
+    qr_codes.append(qr)
+    qr.save(f"qr_code_{i+1}.png")
+
+# הצגת הברקודים כקבצים תמונה
+image_paths = [f"qr_code_{i+1}.png" for i in range(len(qr_codes))]
+
+# הצגת התמונה
+images = [Image.open(path) for path in image_paths]
+images[0].show()  # ברקוד 1
+images[1].show()  # ברקוד 2
